@@ -242,6 +242,20 @@ In the Worker's **Settings → Build**, change two values:
 
 Remove any `npx opennextjs-cloudflare build` or `opennextjs-cloudflare deploy` override, then redeploy. `wrangler deploy` reads `wrangler.jsonc` and uploads `out/` as static assets, with `404.html` served for unmatched paths.
 
+#### You must also set the canonical URL
+
+A Worker is served from `<worker-name>.<account-subdomain>.workers.dev`, **not** from `*.pages.dev`. The committed default canonical URL is the `pages.dev` one, so a Worker deploy without this variable will emit canonical tags, `sitemap.xml`, and `og:url` pointing at a domain that does not serve your site.
+
+In **Settings → Variables and Secrets**, add:
+
+```
+NEXT_PUBLIC_SITE_URL = https://mimtaj-sami-portfolio.<your-subdomain>.workers.dev
+```
+
+Find `<your-subdomain>` on the Worker's **Overview** page, under "Your Worker is available at". No trailing slash. Then trigger a **new deployment** — the value is inlined at build time.
+
+The same origin applies to the contact form: set `ALLOWED_ORIGIN` in `worker/wrangler.toml` to this workers.dev URL (not the pages.dev one), or the browser will block the form with a CORS error.
+
 To verify the config locally without deploying:
 
 ```bash
@@ -252,6 +266,17 @@ npx wrangler deploy --dry-run --outdir /tmp/wrangler-dry
 > **`_headers` caveat on Workers.** `public/_headers` is a **Pages** feature. Workers Static Assets does not document support for it, so the security headers, cache rules, and the explicit `Content-Type` for `/icon` and `/opengraph-image` may not be applied. The site still renders — browsers sniff PNGs — but you lose `X-Frame-Options`, `nosniff`, HSTS, and the immutable caching for `/_next/static`.
 >
 > If those matter, use **Option A (Pages)** instead. That is why Pages is the recommended target for this project.
+
+#### Pages vs Worker at a glance
+
+| | Pages (Option A) | Worker (Option C) |
+| --- | --- | --- |
+| Build command | `npm run build` | `npm run build` |
+| Output | `out` | `assets.directory` in `wrangler.jsonc` |
+| `_headers` security & cache rules | ✅ Applied | ❌ Ignored |
+| 404 page | ✅ Automatic | ✅ `not_found_handling: "404-page"` |
+| Canonical URL | ✅ Default already correct | ⚠️ Must set `NEXT_PUBLIC_SITE_URL` |
+| Extra config | None | `wrangler.jsonc` + env var |
 
 > `worker/wrangler.toml` is a **different** deployment — the optional contact form endpoint. Do not confuse it with the root `wrangler.jsonc`.
 
