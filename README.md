@@ -96,7 +96,7 @@ All `NEXT_PUBLIC_*` values are **inlined at build time**. Changing one requires 
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical production URL. Feeds canonical tags, `sitemap.xml`, `robots.txt`, and Open Graph. **Set this before deploying.** |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production URL. Feeds canonical tags, `sitemap.xml`, `robots.txt`, and Open Graph. Defaults to `https://mimtaj-sami-portfolio.pages.dev`; set it only to override (e.g. a custom domain). |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public email shown in the Contact section and Footer. Defaults to `mimtajhossainsami@gmail.com`. |
 | `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL. Defaults to the configured profile; set an example value to hide the link. |
 | `NEXT_PUBLIC_GITHUB_URL` | Full GitHub profile URL. Defaults to `https://github.com/gh0st1457`. |
@@ -154,7 +154,7 @@ out/
 └── _next/static/...
 ```
 
-If `NEXT_PUBLIC_SITE_URL` is unset, the build prints a warning and the sitemap will point at the example domain.
+The canonical URL defaults to `https://mimtaj-sami-portfolio.pages.dev`, so a build with no environment variables still produces correct canonical tags, `sitemap.xml`, and `robots.txt`. Override `NEXT_PUBLIC_SITE_URL` only when the site moves to a custom domain. `npm run verify` fails the build check if the canonical URL is ever left as a placeholder.
 
 ---
 
@@ -167,7 +167,8 @@ Cloudflare Pages is free for static sites: unlimited requests and bandwidth, 500
 1. Push this repository to GitHub.
 2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**.
 3. Select the repository and branch (`master`).
-4. Set the build configuration exactly as follows:
+4. Name the project `mimtaj-sami-portfolio` so the live URL matches the committed canonical default.
+5. Set the build configuration exactly as follows:
 
    | Setting | Value |
    | --- | --- |
@@ -176,19 +177,29 @@ Cloudflare Pages is free for static sites: unlimited requests and bandwidth, 500
    | Build output directory | `out` |
    | Root directory | *(leave blank)* |
 
-5. Under **Environment variables (advanced)**, add:
+6. Under **Environment variables (advanced)**, add:
 
    ```
    NODE_VERSION = 22
-   NEXT_PUBLIC_SITE_URL = https://<your-project>.pages.dev
-   NEXT_PUBLIC_CONTACT_ENDPOINT = https://mimtaj-contact.<your-subdomain>.workers.dev
    ```
 
-   Add `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL`, and `NEXT_PUBLIC_GITHUB_URL` only if you want to override the defaults in `src/config/site.ts`.
+   That is the only variable strictly required. The canonical URL already defaults to `https://mimtaj-sami-portfolio.pages.dev`, so the first deploy is correct without it.
 
-6. Click **Save and Deploy**. The first build takes a couple of minutes.
+   Add these only when you need them:
+
+   ```
+   NEXT_PUBLIC_SITE_URL          = https://your-custom-domain.com   # after attaching a custom domain
+   NEXT_PUBLIC_CONTACT_ENDPOINT  = https://mimtaj-contact.<subdomain>.workers.dev   # to make the form send
+   NEXT_PUBLIC_CONTACT_ACCESS_KEY = <key>                            # Web3Forms only
+   ```
+
+   `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL`, and `NEXT_PUBLIC_GITHUB_URL` already have real defaults in `src/config/site.ts`.
+
+7. Click **Save and Deploy**. The first build takes a couple of minutes.
 
 > The output directory **must** be `out`. Leaving it at `.next` or `public` produces a site with no HTML.
+>
+> **`NEXT_PUBLIC_*` values are inlined at build time.** After changing any of them in the dashboard you must trigger a new deployment — Cloudflare does not rebuild existing output.
 
 ### Option B — Wrangler CLI (direct upload, no Git)
 
@@ -197,8 +208,8 @@ npm install
 npm run build
 
 npx wrangler login                       # one-time browser auth
-npx wrangler pages project create mimtaj-portfolio
-npx wrangler pages deploy out --project-name mimtaj-portfolio
+npx wrangler pages project create mimtaj-sami-portfolio
+npx wrangler pages deploy out --project-name mimtaj-sami-portfolio
 ```
 
 Or simply:
@@ -240,7 +251,7 @@ The Worker in `worker/` validates the submission, applies the same honeypot and 
 2. Edit `worker/wrangler.toml`:
    - Set `CONTACT_TO_EMAIL` to the inbox that should receive inquiries.
    - Set `CONTACT_FROM_EMAIL` to a verified sender. Until you verify a domain in Resend, keep `onboarding@resend.dev`, which can only send to your own account address.
-   - Set `ALLOWED_ORIGIN` to your exact Pages origin, e.g. `https://mimtaj-portfolio.pages.dev` (scheme included, no trailing slash).
+   - Set `ALLOWED_ORIGIN` to your exact Pages origin, e.g. `https://mimtaj-sami-portfolio.pages.dev` (scheme included, no trailing slash).
 
 3. Deploy the Worker:
 
@@ -301,7 +312,7 @@ If no endpoint is configured, the form renders an inline panel explaining what t
 | Favicon or social preview image is broken | `out/_headers` is missing or was not copied. Confirm `public/_headers` exists and that `out/_headers` contains the `/icon` and `/opengraph-image` `Content-Type` rules. |
 | Contact form shows "No contact endpoint is configured" | `NEXT_PUBLIC_CONTACT_ENDPOINT` is empty **at build time**. Set it and rebuild — it is not a runtime value. |
 | Contact form shows a CORS error | The Worker's `ALLOWED_ORIGIN` does not match the site origin exactly. Update `worker/wrangler.toml` and run `npx wrangler deploy` again. |
-| Canonical URLs or sitemap point at `mimtajhossainsami.example.com` | `NEXT_PUBLIC_SITE_URL` was unset during the build. Set it and redeploy. |
+| Canonical URLs or sitemap point at `*.pages.dev` after attaching a custom domain | `NEXT_PUBLIC_SITE_URL` was not set at build time. Set it to the custom domain and redeploy. |
 | `npm run start` fails | `next start` no longer applies to this project. Use `npm run preview`, or deploy the `out/` directory. |
 
 ---

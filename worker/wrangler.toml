@@ -16,7 +16,7 @@ CONTACT_FROM_EMAIL = "Portfolio Contact <onboarding@resend.dev>"
 # The exact origin allowed to POST here. Must match the deployed site origin
 # including scheme, with no trailing slash. "*" works but allows any site to
 # use your endpoint, so narrow it once the Pages URL is known.
-ALLOWED_ORIGIN = "https://mimtaj-portfolio.pages.dev"
+ALLOWED_ORIGIN = "https://mimtaj-sami-portfolio.pages.dev"
 
 # RESEND_API_KEY is a secret, not a var. Set it with:
 #   npx wrangler secret put RESEND_API_KEY

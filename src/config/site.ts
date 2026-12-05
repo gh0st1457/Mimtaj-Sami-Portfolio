@@ -14,9 +14,15 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
+/**
+ * Canonical production URL. Defaults to the live Cloudflare Pages deployment so
+ * a build without environment variables still produces correct canonical tags,
+ * sitemap.xml, robots.txt and Open Graph URLs. Set NEXT_PUBLIC_SITE_URL to
+ * override it (e.g. once a custom domain is attached).
+ */
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://mimtajhossainsami.example.com";
+  "https://mimtaj-sami-portfolio.pages.dev";
 
 /**
  * Placeholder sentinels. Any link still equal to its sentinel is treated as

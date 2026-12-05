@@ -1,20 +1,5 @@
 import type { NextConfig } from "next";
 
-/**
- * The canonical URL is baked into canonical tags, sitemap.xml, robots.txt and
- * the Open Graph metadata at build time. If it is left at the example default,
- * search engines get told the site lives at a domain that does not exist — a
- * silent SEO failure, so warn loudly instead.
- */
-if (!process.env.NEXT_PUBLIC_SITE_URL) {
-  console.warn(
-    "\n[next.config] NEXT_PUBLIC_SITE_URL is not set.\n" +
-      "  Canonical URLs, sitemap.xml and robots.txt will point at the example\n" +
-      "  domain mimtajhossainsami.example.com.\n" +
-      "  Set it before deploying, e.g. NEXT_PUBLIC_SITE_URL=https://<project>.pages.dev\n"
-  );
-}
-
 const nextConfig: NextConfig = {
   /**
    * Emit a fully static site into `out/` for Cloudflare Pages.

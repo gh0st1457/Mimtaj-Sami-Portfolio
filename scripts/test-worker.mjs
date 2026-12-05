@@ -18,7 +18,7 @@ function check(name, condition, detail = "") {
 }
 
 const ENV = {
-  ALLOWED_ORIGIN: "https://mimtaj-portfolio.pages.dev",
+  ALLOWED_ORIGIN: "https://mimtaj-sami-portfolio.pages.dev",
   CONTACT_TO_EMAIL: "mimtajhossainsami@gmail.com",
   CONTACT_FROM_EMAIL: "Portfolio Contact <onboarding@resend.dev>",
   RESEND_API_KEY: "re_test_key",

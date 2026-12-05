@@ -58,11 +58,23 @@ for (const page of ["index.html", "404.html"]) {
   if (html.includes("/api/")) problems.push(`${page}: still references /api/`);
 
   // 4. External links must be absolute, never dead placeholders.
-  for (const bad of ["your-linkedin-handle", "your-github-username", "example.com/"]) {
-    if (html.includes(bad) && !html.includes("mimtajhossainsami.example.com")) {
-      problems.push(`${page}: contains placeholder ${bad}`);
-    }
+  for (const bad of ["your-linkedin-handle", "your-github-username"]) {
+    if (html.includes(bad)) problems.push(`${page}: contains placeholder ${bad}`);
   }
+}
+
+// 5. The canonical URL is baked in at build time. A placeholder or relative
+// value here means the deploy will be indexed against the wrong domain.
+const indexHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
+const canonical = indexHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+if (!canonical) {
+  problems.push("index.html: no canonical link tag");
+} else if (canonical.includes("example.com")) {
+  problems.push(`index.html: canonical still points at a placeholder (${canonical})`);
+} else if (!canonical.startsWith("https://")) {
+  problems.push(`index.html: canonical is not an absolute https URL (${canonical})`);
+} else {
+  notes.push(`canonical: ${canonical}`);
 }
 
 // 5. Assets that must be present for the site to be functional.
