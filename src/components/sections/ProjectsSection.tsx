@@ -9,12 +9,23 @@ import {
 } from "@/data/projects";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 
-const STATUS_FILTERS: Array<"All" | ProjectStatus> = [
-  "All",
+const STATUS_ORDER: ProjectStatus[] = [
   "Completed",
   "Academic",
   "Experimental",
   "Conceptual",
+];
+
+/**
+ * Only offer filters for statuses that actually have projects behind them, so
+ * the filter row never grows a button that can only ever show an empty state.
+ * Derived rather than hardcoded to keep it in sync with the project data.
+ */
+const STATUS_FILTERS: Array<"All" | ProjectStatus> = [
+  "All",
+  ...STATUS_ORDER.filter((status) =>
+    FEATURED_PROJECTS.some((project) => project.status === status)
+  ),
 ];
 
 function getStatusBadgeStyle(status: ProjectStatus): string {
