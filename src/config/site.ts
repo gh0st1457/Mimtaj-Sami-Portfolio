@@ -28,10 +28,11 @@ const PLACEHOLDER_LINKEDIN = "https://www.linkedin.com/in/your-linkedin-handle";
 const PLACEHOLDER_GITHUB = "https://github.com/your-github-username";
 
 const contactEmail =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "sami22205101457@diu.edu.bd";
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "mimtajhossainsami@gmail.com";
 
 const linkedinUrl =
-  process.env.NEXT_PUBLIC_LINKEDIN_URL || PLACEHOLDER_LINKEDIN;
+  process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+  "https://www.linkedin.com/in/mimtaj-hossain-sami-5b0074452";
 
 const githubUrl =
   process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/gh0st1457";

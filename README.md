@@ -88,9 +88,9 @@ Available variables:
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical production URL (used for SEO metadata, `sitemap.xml`, and `robots.txt`) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Public email address shown in the Contact section & Footer |
-| `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL. If left unset, the LinkedIn link is hidden rather than rendered as a dead placeholder. |
-| `NEXT_PUBLIC_GITHUB_URL` | Full GitHub profile URL. If left unset, the GitHub link is hidden. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public email address shown in the Contact section & Footer. Defaults to `mimtajhossainsami@gmail.com`. |
+| `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL. Defaults to the configured profile; set it to an empty or example value to hide the link instead of rendering a dead placeholder. |
+| `NEXT_PUBLIC_GITHUB_URL` | Full GitHub profile URL. Defaults to `https://github.com/gh0st1457`. |
 | `CONTACT_TO_EMAIL` | Destination email address for contact form submissions |
 | `CONTACT_FROM_EMAIL` | Verified sender address (optional for SMTP; recommended for Resend) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Option A: SMTP credentials (e.g., Gmail App Password, Zoho, Postmark) |
