@@ -121,7 +121,7 @@ export function HeroSection() {
                 />
 
                 <figure className="relative border border-[#E5E5E5] bg-white p-2.5 shadow-[0_1px_2px_rgba(17,17,17,0.04)]">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F7F7F7]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-white">
                     <Image
                       src={SITE_CONFIG.profileImagePath}
                       alt="Portrait of Mimtaj Hossain Sami"
