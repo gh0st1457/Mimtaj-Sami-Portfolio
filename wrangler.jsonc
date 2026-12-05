@@ -1,0 +1,30 @@
+/**
+ * Cloudflare Worker configuration for the STATIC portfolio.
+ *
+ * This site is a Next.js static export (`output: "export"`), so it needs no
+ * server, no SSR adapter, and no OpenNext. The Worker here is only a host for
+ * the files that `npm run build` writes into `out/`.
+ *
+ * Do NOT let the dashboard use the "Next.js" framework preset on this Worker:
+ * that preset runs `npx opennextjs-cloudflare build`, which is an SSR adapter
+ * and fails with exitCode 1 on a static export.
+ *
+ * Required dashboard settings (Settings -> Build):
+ *   Build command:  npm run build
+ *   Deploy command: npx wrangler deploy
+ *
+ * Note: worker/wrangler.toml is a SEPARATE deployment — the optional contact
+ * form endpoint. It is not this file.
+ */
+{
+  "name": "mimtaj-sami-portfolio",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    "directory": "./out",
+
+    // Serve out/404.html for any path with no matching asset. This is the
+    // Workers Static Assets equivalent of Cloudflare Pages' automatic 404.
+    "not_found_handling": "404-page"
+  }
+}

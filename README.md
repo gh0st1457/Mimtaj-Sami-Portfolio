@@ -220,6 +220,41 @@ npm run deploy
 
 Every later deploy is just `npm run build && npm run deploy`. Environment variables for direct uploads come from your local `.env.local`, so the values are baked in at build time on your machine.
 
+### Option C — An existing Worker project (Workers Builds)
+
+If the dashboard created a **Worker** instead of a Pages project, it will have auto-selected the `Next.js` framework preset, whose build command is `npx opennextjs-cloudflare build`. That command is an **SSR adapter** and cannot build a static export — it fails with `exitCode: 1` after `Bundling cache assets`.
+
+The fix is to stop treating this as a Next.js app and host `out/` as static assets. `wrangler.jsonc` in the repo root already declares this:
+
+```jsonc
+"assets": {
+  "directory": "./out",
+  "not_found_handling": "404-page"
+}
+```
+
+In the Worker's **Settings → Build**, change two values:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Remove any `npx opennextjs-cloudflare build` or `opennextjs-cloudflare deploy` override, then redeploy. `wrangler deploy` reads `wrangler.jsonc` and uploads `out/` as static assets, with `404.html` served for unmatched paths.
+
+To verify the config locally without deploying:
+
+```bash
+npm run build
+npx wrangler deploy --dry-run --outdir /tmp/wrangler-dry
+```
+
+> **`_headers` caveat on Workers.** `public/_headers` is a **Pages** feature. Workers Static Assets does not document support for it, so the security headers, cache rules, and the explicit `Content-Type` for `/icon` and `/opengraph-image` may not be applied. The site still renders — browsers sniff PNGs — but you lose `X-Frame-Options`, `nosniff`, HSTS, and the immutable caching for `/_next/static`.
+>
+> If those matter, use **Option A (Pages)** instead. That is why Pages is the recommended target for this project.
+
+> `worker/wrangler.toml` is a **different** deployment — the optional contact form endpoint. Do not confuse it with the root `wrangler.jsonc`.
+
 ### Custom domain
 
 1. Open the Pages project → **Custom domains → Set up a custom domain**.
@@ -314,6 +349,9 @@ If no endpoint is configured, the form renders an inline panel explaining what t
 | Contact form shows a CORS error | The Worker's `ALLOWED_ORIGIN` does not match the site origin exactly. Update `worker/wrangler.toml` and run `npx wrangler deploy` again. |
 | Canonical URLs or sitemap point at `*.pages.dev` after attaching a custom domain | `NEXT_PUBLIC_SITE_URL` was not set at build time. Set it to the custom domain and redeploy. |
 | `npm run start` fails | `next start` no longer applies to this project. Use `npm run preview`, or deploy the `out/` directory. |
+| Build fails with `Running custom build 'npx opennextjs-cloudflare build' failed` / `exitCode: 1` | The project is a **Worker** using the `Next.js` framework preset. That preset runs the OpenNext SSR adapter, which cannot build `output: "export"`. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy` — see [Option C](#option-c--an-existing-worker-project-workers-builds). |
+| Worker build succeeds but the site is a 404 or blank | `wrangler.jsonc` is missing, or `assets.directory` does not point at `./out`. Confirm `npm run build` created `out/index.html` before the deploy step runs. |
+| Security headers are missing on the live site | `_headers` is only honoured by Cloudflare Pages. On Workers Static Assets the file is uploaded but not applied as header rules. Move the project to Pages if you need those headers. |
 
 ---
 
