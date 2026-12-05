@@ -1,0 +1,29 @@
+# Standalone Cloudflare Worker that receives contact form submissions from the
+# static site. Deploy with: npx wrangler deploy  (run from this directory)
+
+name = "mimtaj-contact"
+main = "contact-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Where inquiries are delivered.
+CONTACT_TO_EMAIL = "mimtajhossainsami@gmail.com"
+
+# Verified sender. Until you verify a domain in Resend, use the shared
+# onboarding address, which can only send to your own account email.
+CONTACT_FROM_EMAIL = "Portfolio Contact <onboarding@resend.dev>"
+
+# The exact origin allowed to POST here. Must match the deployed site origin
+# including scheme, with no trailing slash. "*" works but allows any site to
+# use your endpoint, so narrow it once the Pages URL is known.
+ALLOWED_ORIGIN = "https://mimtaj-portfolio.pages.dev"
+
+# RESEND_API_KEY is a secret, not a var. Set it with:
+#   npx wrangler secret put RESEND_API_KEY
+
+# Optional: enables rate limiting (5 submissions / 15 min / IP).
+# Without this binding the rate limiter no-ops and all other checks still run.
+#
+# [[kv_namespaces]]
+# binding = "CONTACT_RATE_LIMIT"
+# id = "<your-kv-namespace-id>"

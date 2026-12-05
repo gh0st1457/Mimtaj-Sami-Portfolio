@@ -14,6 +14,7 @@ import {
   ContactValidationResult,
   validateContactPayload,
 } from "@/lib/contact-validation";
+import { submitContact } from "@/lib/contact-submit";
 
 type SubmissionState =
   | { status: "idle" }
@@ -67,71 +68,36 @@ export function ContactForm() {
     setFieldErrors({});
     setSubmission({ status: "submitting" });
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...validation.sanitized,
-          website,
-          startedAt: startedAtRef.current || Date.now() - 3000,
-        }),
-      });
+    const result = await submitContact({
+      ...validation.sanitized,
+      website,
+      startedAt: startedAtRef.current || Date.now() - 3000,
+    });
 
-      const data = (await response.json()) as {
-        ok?: boolean;
-        code?: string;
-        message?: string;
-        error?: string;
-        fieldErrors?: ContactValidationResult["errors"];
-        setupInstructions?: string[];
-      };
-
-      if (response.ok && data.ok) {
-        setSubmission({
-          status: "success",
-          message:
-            data.message || "Thank you. Your inquiry has been received.",
-        });
-        setFullName("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
-        startedAtRef.current = Date.now();
-        return;
-      }
-
-      if (data.code === "EMAIL_NOT_CONFIGURED") {
-        setSubmission({
-          status: "unconfigured",
-          message:
-            data.error ||
-            "Email delivery is not configured on this server yet.",
-          setupInstructions: data.setupInstructions ?? [
-            "Copy .env.example to .env.local.",
-            "Set SMTP or RESEND_API_KEY credentials along with CONTACT_TO_EMAIL.",
-            "Restart the Next.js server.",
-          ],
-        });
-        return;
-      }
-
-      if (data.fieldErrors) {
-        setFieldErrors(data.fieldErrors);
-      }
-
-      setSubmission({
-        status: "error",
-        message:
-          data.error || "Unable to send your message right now. Please try again.",
-      });
-    } catch {
-      setSubmission({
-        status: "error",
-        message:
-          "Network error while reaching the contact endpoint. Please try again.",
-      });
+    if (result.status === "success") {
+      setSubmission({ status: "success", message: result.message });
+      setFullName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+      startedAtRef.current = Date.now();
+      return;
     }
+
+    if (result.status === "unconfigured") {
+      setSubmission({
+        status: "unconfigured",
+        message: result.message,
+        setupInstructions: result.setupInstructions,
+      });
+      return;
+    }
+
+    if (result.fieldErrors) {
+      setFieldErrors(result.fieldErrors);
+    }
+
+    setSubmission({ status: "error", message: result.message });
   }
 
   const mailtoHref = `mailto:${encodeURIComponent(
@@ -326,7 +292,7 @@ export function ContactForm() {
             <div>
               <p className="font-medium">{submission.message}</p>
               <p className="mt-1 text-xs text-[#666666]">
-                To enable server-side email delivery:
+                To enable form delivery:
               </p>
               <ol className="mt-2 list-decimal space-y-1 pl-4 text-xs text-[#333333]">
                 {submission.setupInstructions.map((step) => (
@@ -349,7 +315,7 @@ export function ContactForm() {
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E5] pt-6">
         <p className="text-xs text-[#666666]">
-          Validated on client &amp; server. No third-party tracking.
+          Validated before sending. No third-party tracking.
         </p>
 
         <button

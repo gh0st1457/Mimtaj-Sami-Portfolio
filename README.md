@@ -2,6 +2,8 @@
 
 A minimal, editorial-style personal portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
 
+Deployed as a **fully static site on Cloudflare Pages** via Next.js `output: "export"`. There is no Node server in production — the build produces a plain `out/` directory of HTML, CSS, JS, and assets.
+
 Designed for recruiters, technology companies, digital marketing teams, SEO agencies, and automation-focused organizations.
 
 ---
@@ -13,8 +15,9 @@ Designed for recruiters, technology companies, digital marketing teams, SEO agen
 - **Editable Structured Data**: Separate configuration and content files for profile links, skills, projects, and education.
 - **Honest Case-Study Showcase**: Projects are clearly labeled (`Completed`, `Academic`, `Experimental`, `Conceptual`) with Problem/Objective, Approach, Highlights, and Technologies, plus status filtering and a real empty state. Every published project links to its actual source repository.
 - **Working Resume Download**: Serves `public/resume/Mimtaj-Hossain-Sami-Resume.pdf` directly via download CTA buttons.
-- **Contact Form with Server-Side Email Delivery**: Client and server validation, honeypot + timing-based spam protection, per-IP rate limiting, and explicit setup feedback if SMTP/Resend credentials are not configured.
-- **SEO & Accessibility Ready**: Custom metadata, Open Graph & Twitter cards, dynamic `opengraph-image`, `icon` monogram favicon, `sitemap.xml`, `robots.txt`, JSON-LD `Person` schema, semantic landmarks, and `prefers-reduced-motion` support.
+- **Static-Compatible Contact Form**: Client validation, honeypot + timing-based spam checks, and delivery through a small standalone Cloudflare Worker (or any hosted form service). Fails loudly instead of pretending to send.
+- **SEO & Accessibility Ready**: Custom metadata, Open Graph & Twitter cards, build-time `opengraph-image`, `icon` monogram favicon, `sitemap.xml`, `robots.txt`, JSON-LD `Person` schema, semantic landmarks, and `prefers-reduced-motion` support.
+- **Real 404 Page**: `src/app/not-found.tsx` exports to `out/404.html`, which Cloudflare Pages serves automatically.
 
 ---
 
@@ -23,11 +26,11 @@ Designed for recruiters, technology companies, digital marketing teams, SEO agen
 ```text
 src/
 ├── app/
-│   ├── api/contact/route.ts      # Validated contact endpoint (SMTP / Resend)
 │   ├── globals.css               # Design tokens & reduced-motion rules
-│   ├── icon.tsx                  # Generated monogram favicon
+│   ├── icon.tsx                  # Build-time monogram favicon
 │   ├── layout.tsx                # Fonts & SEO metadata
-│   ├── opengraph-image.tsx       # Generated Open Graph card
+│   ├── not-found.tsx             # 404 page → out/404.html
+│   ├── opengraph-image.tsx       # Build-time Open Graph card
 │   ├── page.tsx                  # Portfolio composition & JSON-LD schema
 │   ├── robots.ts                 # Search crawler directives
 │   └── sitemap.ts                # XML sitemap
@@ -53,11 +56,19 @@ src/
 │   ├── projects.ts               # Editable project case studies
 │   └── skills.ts                 # 4-category expertise matrix
 └── lib/
-    └── contact-validation.ts     # Shared client/server validation
+    ├── contact-submit.ts         # Client-side POST to the form endpoint
+    └── contact-validation.ts     # Shared field validation
 public/
+├── _headers                      # Cloudflare Pages header rules
 ├── profile.jpg                   # Replace with your real portrait photo
 └── resume/
     └── Mimtaj-Hossain-Sami-Resume.pdf
+scripts/
+├── test-worker.mjs               # Contact Worker logic tests
+└── verify-export.js              # Post-build link & asset verification
+worker/
+├── contact-worker.js             # Standalone contact endpoint
+└── wrangler.toml                 # Worker deployment config
 ```
 
 ---
@@ -66,7 +77,7 @@ public/
 
 ### Prerequisites
 
-- Node.js 20 LTS or newer
+- Node.js 20 LTS or newer (22 recommended — it is what the build is verified on)
 - npm
 
 ### 1. Install Dependencies
@@ -77,32 +88,28 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Copy `.env.example` to `.env.local` and fill in your real details:
-
 ```bash
 cp .env.example .env.local
 ```
 
-Available variables:
+All `NEXT_PUBLIC_*` values are **inlined at build time**. Changing one requires a rebuild — restarting a server is not enough, because there is no server.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical production URL (used for SEO metadata, `sitemap.xml`, and `robots.txt`) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Public email address shown in the Contact section & Footer. Defaults to `mimtajhossainsami@gmail.com`. |
-| `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL. Defaults to the configured profile; set it to an empty or example value to hide the link instead of rendering a dead placeholder. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production URL. Feeds canonical tags, `sitemap.xml`, `robots.txt`, and Open Graph. **Set this before deploying.** |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public email shown in the Contact section and Footer. Defaults to `mimtajhossainsami@gmail.com`. |
+| `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL. Defaults to the configured profile; set an example value to hide the link. |
 | `NEXT_PUBLIC_GITHUB_URL` | Full GitHub profile URL. Defaults to `https://github.com/gh0st1457`. |
-| `CONTACT_TO_EMAIL` | Destination email address for contact form submissions |
-| `CONTACT_FROM_EMAIL` | Verified sender address (optional for SMTP; recommended for Resend) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Option A: SMTP credentials (e.g., Gmail App Password, Zoho, Postmark) |
-| `RESEND_API_KEY` | Option B: Resend API key (used automatically if configured with `CONTACT_TO_EMAIL`) |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Absolute URL the contact form POSTs to. Leave blank and the form shows setup instructions instead of sending. |
+| `NEXT_PUBLIC_CONTACT_ACCESS_KEY` | Only for services that authenticate in the request body (Web3Forms). Leave blank for the bundled Worker. |
 
-> **Note:** If neither SMTP nor `RESEND_API_KEY` is configured, the contact form returns a clear setup guide (`503 EMAIL_NOT_CONFIGURED`) instead of pretending an email was sent.
+> **Note:** `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and SMTP credentials are **not** used by this project anymore. They belong to the Worker — see [Contact Form Setup](#contact-form-setup).
 
 ### 3. Replace Placeholder Assets
 
-1. **Portrait Photo**: Replace `public/profile.jpg` with your own high-resolution portrait (recommended 4:5 aspect ratio, e.g., `800x1000` or `1200x1500`).
-2. **Resume PDF**: Replace `public/resume/Mimtaj-Hossain-Sami-Resume.pdf` with your finalized CV PDF (or keep the same filename so download links work immediately).
-3. **Links & Projects**: Update `src/config/site.ts`, `src/data/projects.ts`, `src/data/skills.ts`, and `src/data/education.ts` as needed.
+1. **Portrait Photo**: Replace `public/profile.jpg` with your own high-resolution portrait (recommended 4:5 aspect ratio, e.g. `800x1000`).
+2. **Resume PDF**: Replace `public/resume/Mimtaj-Hossain-Sami-Resume.pdf`, keeping the same filename so the download buttons keep working.
+3. **Links & Content**: Update `src/config/site.ts`, `src/data/projects.ts`, `src/data/skills.ts`, and `src/data/education.ts`.
 
 ### 4. Run Locally
 
@@ -110,36 +117,195 @@ Available variables:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
----
-
-## Verification & Production Build
+To preview the **actual static export** (what Cloudflare will serve), build first and then serve `out/`:
 
 ```bash
-npm run lint
-npx tsc --noEmit
 npm run build
-npm run start
+npm run preview        # serves out/ on http://localhost:3000
 ```
 
 ---
 
-## Deployment
-
-### Vercel (Recommended for Next.js)
-
-1. Push this repository to GitHub, GitLab, or Bitbucket.
-2. Import the repository in [Vercel](https://vercel.com).
-3. Add all environment variables from `.env.example` in **Project Settings → Environment Variables**.
-4. Deploy. Vercel automatically handles Next.js App Router, image optimization, and serverless API routes (`/api/contact`).
-
-### Self-Hosted / Node Server
+## Build & Verify
 
 ```bash
-npm ci
-npm run build
-npm run start
+npm run lint           # ESLint
+npx tsc --noEmit       # Type check
+npm run build          # Static export → out/
+npm run verify         # Checks every link/asset in out/ resolves
+npm run test:worker    # Contact Worker logic tests (23 assertions)
 ```
 
-Configure a reverse proxy (Nginx, Caddy, or Cloudflare) in front of port `3000` with HTTPS enabled.
+`npm run build` must print `✓ Generating static pages` and leave an `out/` directory containing at minimum:
+
+```text
+out/
+├── 404.html
+├── _headers
+├── index.html
+├── profile.jpg
+├── robots.txt
+├── sitemap.xml
+├── icon                 # PNG, served with Content-Type: image/png via _headers
+├── opengraph-image      # PNG, same
+├── resume/Mimtaj-Hossain-Sami-Resume.pdf
+└── _next/static/...
+```
+
+If `NEXT_PUBLIC_SITE_URL` is unset, the build prints a warning and the sitemap will point at the example domain.
+
+---
+
+## Deploying to Cloudflare Pages
+
+Cloudflare Pages is free for static sites: unlimited requests and bandwidth, 500 builds per month, and automatic HTTPS + global CDN.
+
+### Option A — Git integration (recommended, auto-deploys on push)
+
+1. Push this repository to GitHub.
+2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**.
+3. Select the repository and branch (`master`).
+4. Set the build configuration exactly as follows:
+
+   | Setting | Value |
+   | --- | --- |
+   | Framework preset | `Next.js (Static HTML Export)` — or `None` |
+   | Build command | `npm run build` |
+   | Build output directory | `out` |
+   | Root directory | *(leave blank)* |
+
+5. Under **Environment variables (advanced)**, add:
+
+   ```
+   NODE_VERSION = 22
+   NEXT_PUBLIC_SITE_URL = https://<your-project>.pages.dev
+   NEXT_PUBLIC_CONTACT_ENDPOINT = https://mimtaj-contact.<your-subdomain>.workers.dev
+   ```
+
+   Add `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL`, and `NEXT_PUBLIC_GITHUB_URL` only if you want to override the defaults in `src/config/site.ts`.
+
+6. Click **Save and Deploy**. The first build takes a couple of minutes.
+
+> The output directory **must** be `out`. Leaving it at `.next` or `public` produces a site with no HTML.
+
+### Option B — Wrangler CLI (direct upload, no Git)
+
+```bash
+npm install
+npm run build
+
+npx wrangler login                       # one-time browser auth
+npx wrangler pages project create mimtaj-portfolio
+npx wrangler pages deploy out --project-name mimtaj-portfolio
+```
+
+Or simply:
+
+```bash
+npm run deploy
+```
+
+Every later deploy is just `npm run build && npm run deploy`. Environment variables for direct uploads come from your local `.env.local`, so the values are baked in at build time on your machine.
+
+### Custom domain
+
+1. Open the Pages project → **Custom domains → Set up a custom domain**.
+2. Add your domain and follow the DNS instructions (Cloudflare-hosted domains configure automatically).
+3. **Rebuild with `NEXT_PUBLIC_SITE_URL` set to the custom domain**, then redeploy — canonical URLs, `sitemap.xml`, and `robots.txt` are baked in at build time and will otherwise still point at the `*.pages.dev` address.
+
+### What Cloudflare picks up automatically
+
+| File / behaviour | Effect |
+| --- | --- |
+| `out/404.html` | Served for any path with no matching asset. No configuration needed. |
+| `out/_headers` | Applied to responses: security headers, long-lived caching for `/_next/static/*`, correct `Content-Type` for the extensionless `icon` and `opengraph-image` files. Cloudflare never serves `_headers` itself as a file. |
+| `trailingSlash: true` | Emits directory-style paths so `/foo/` resolves to `/foo/index.html` without redirect rules. |
+
+> **Why the `Content-Type` rules matter:** Next writes the metadata images as `out/icon` and `out/opengraph-image` with **no file extension**. Cloudflare infers MIME type from the extension, so without those rules both would be served as `application/octet-stream`, and the `X-Content-Type-Options: nosniff` header would then prevent browsers and social scrapers from rendering them at all.
+
+---
+
+## Contact Form Setup
+
+A static site cannot run the original `src/app/api/contact/route.ts`. The form now POSTs JSON to `NEXT_PUBLIC_CONTACT_ENDPOINT`. Two supported options:
+
+### Option 1 — Bundled Cloudflare Worker (free, keeps your email private)
+
+The Worker in `worker/` validates the submission, applies the same honeypot and timing checks, and sends the email through [Resend](https://resend.com) (free tier: 3,000 emails/month).
+
+1. Get a Resend API key at <https://resend.com/api-keys>.
+
+2. Edit `worker/wrangler.toml`:
+   - Set `CONTACT_TO_EMAIL` to the inbox that should receive inquiries.
+   - Set `CONTACT_FROM_EMAIL` to a verified sender. Until you verify a domain in Resend, keep `onboarding@resend.dev`, which can only send to your own account address.
+   - Set `ALLOWED_ORIGIN` to your exact Pages origin, e.g. `https://mimtaj-portfolio.pages.dev` (scheme included, no trailing slash).
+
+3. Deploy the Worker:
+
+   ```bash
+   cd worker
+   npx wrangler login
+   npx wrangler secret put RESEND_API_KEY     # paste the key when prompted
+   npx wrangler deploy
+   ```
+
+   Wrangler prints the Worker URL, e.g. `https://mimtaj-contact.your-subdomain.workers.dev`.
+
+4. Point the site at it and rebuild:
+
+   ```bash
+   # .env.local (and the Cloudflare Pages environment variables)
+   NEXT_PUBLIC_CONTACT_ENDPOINT=https://mimtaj-contact.your-subdomain.workers.dev
+
+   npm run build && npm run deploy
+   ```
+
+5. Submit the form on the live site to confirm delivery.
+
+**Optional rate limiting:** Workers are stateless, so the limiter needs KV. Create a namespace and uncomment the `[[kv_namespaces]]` block in `wrangler.toml`:
+
+```bash
+npx wrangler kv namespace create CONTACT_RATE_LIMIT
+```
+
+Without it, the honeypot, timing, and field validation checks still run — only the per-IP limit is skipped.
+
+### Option 2 — Hosted form service (no Worker)
+
+1. Create a form at [Web3Forms](https://web3forms.com) (free, no account needed) or [Formspree](https://formspree.io).
+2. Set the environment variables:
+
+   ```bash
+   # Web3Forms
+   NEXT_PUBLIC_CONTACT_ENDPOINT=https://api.web3forms.com/submit
+   NEXT_PUBLIC_CONTACT_ACCESS_KEY=<your access key>
+
+   # Formspree
+   NEXT_PUBLIC_CONTACT_ENDPOINT=https://formspree.io/f/<your-form-id>
+   ```
+
+3. Rebuild and redeploy. The client accepts both `{ ok: true }` and `{ success: true }` response shapes.
+
+If no endpoint is configured, the form renders an inline panel explaining what to set — it never silently drops a message.
+
+---
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| Deploy succeeds but the site shows a directory listing or 404 | Build output directory is not `out`. Fix it in Pages → Settings → Builds & deployments. |
+| `Error: export const dynamic = "force-static" ... not configured` during build | A metadata route (`icon`, `opengraph-image`, `robots`, `sitemap`) lost its `export const dynamic = "force-static"`. Static export requires it. |
+| Favicon or social preview image is broken | `out/_headers` is missing or was not copied. Confirm `public/_headers` exists and that `out/_headers` contains the `/icon` and `/opengraph-image` `Content-Type` rules. |
+| Contact form shows "No contact endpoint is configured" | `NEXT_PUBLIC_CONTACT_ENDPOINT` is empty **at build time**. Set it and rebuild — it is not a runtime value. |
+| Contact form shows a CORS error | The Worker's `ALLOWED_ORIGIN` does not match the site origin exactly. Update `worker/wrangler.toml` and run `npx wrangler deploy` again. |
+| Canonical URLs or sitemap point at `mimtajhossainsami.example.com` | `NEXT_PUBLIC_SITE_URL` was unset during the build. Set it and redeploy. |
+| `npm run start` fails | `next start` no longer applies to this project. Use `npm run preview`, or deploy the `out/` directory. |
+
+---
+
+## License
+
+Personal portfolio — content and portrait are the author's own. Code may be reused with attribution.

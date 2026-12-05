@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "npx --yes serve@14 out -l 3000",
+    "preview": "npx --yes serve@14 out -l 3000",
+    "deploy": "npx --yes wrangler@4 pages deploy out",
+    "verify": "node scripts/verify-export.mjs",
+    "test:worker": "node scripts/test-worker.mjs",
     "lint": "eslint"
   },
   "dependencies": {
@@ -14,14 +18,12 @@
     "geist": "^1.9.2",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
-    "nodemailer": "^10.6.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
-    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",

@@ -138,17 +138,17 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     category: "Frontend / Design Systems",
     status: "Completed",
     description:
-      "This site — an editorial-style personal portfolio built on the Next.js App Router with a token-driven design system, scroll-spy navigation, and a server-validated contact endpoint.",
+      "This site — an editorial-style personal portfolio built on the Next.js App Router with a token-driven design system, scroll-spy navigation, and a contact pipeline that works with no server behind it.",
     problemOrObjective:
-      "Wanted a portfolio that read like a designed publication rather than a template, while still shipping genuine SEO, accessibility, and a working contact pipeline instead of a decorative form.",
+      "Wanted a portfolio that read like a designed publication rather than a template, while still shipping genuine SEO, accessibility, and a working contact pipeline instead of a decorative form — on a free static host with no Node process to run.",
     approach:
-      "Built a restrained design-token system on Tailwind CSS 4, composed section-level components with Framer Motion reveals that degrade cleanly under prefers-reduced-motion, and implemented a contact route with shared client/server validation, honeypot and timing-based spam checks, and per-IP rate limiting. SEO is handled with generated Open Graph imagery, a monogram favicon, sitemap, robots directives, and JSON-LD Person schema.",
+      "Built a restrained design-token system on Tailwind CSS 4, composed section-level components with Framer Motion reveals that degrade cleanly under prefers-reduced-motion, and exported the whole site as static HTML via Next.js output: \"export\" for Cloudflare Pages. The contact form posts to a standalone Cloudflare Worker that repeats the honeypot, timing, and field-validation checks server-side, because a static build cannot trust the browser. SEO is handled with build-time Open Graph imagery, a monogram favicon, sitemap, robots directives, and JSON-LD Person schema.",
     highlights: [
       "App Router architecture",
       "Token-based design system",
       "IntersectionObserver scroll-spy navigation",
       "Accessible motion primitives",
-      "Rate-limited contact API route",
+      "Static export with a Worker-backed contact form",
     ],
     technologies: [
       "Next.js",
@@ -156,7 +156,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "TypeScript",
       "Tailwind CSS",
       "Framer Motion",
-      "Nodemailer",
+      "Cloudflare Pages",
+      "Cloudflare Workers",
     ],
     repoUrl: "https://github.com/gh0st1457/Mimtaj-Sami-Portfolio",
   },

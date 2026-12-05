@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
 import { SITE_CONFIG } from "@/config/site";
 
+/** Rendered once at build time — required for static export. */
+export const dynamic = "force-static";
+
 export const alt = `${SITE_CONFIG.name} — ${SITE_CONFIG.headline}`;
 export const size = {
   width: 1200,

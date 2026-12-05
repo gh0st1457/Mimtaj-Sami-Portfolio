@@ -1,5 +1,12 @@
 import { ImageResponse } from "next/og";
 
+/**
+ * Metadata image routes are dynamic by default. Under `output: "export"` they
+ * must opt in to being rendered once at build time, otherwise Next refuses to
+ * collect page data for them.
+ */
+export const dynamic = "force-static";
+
 export const size = {
   width: 32,
   height: 32,
