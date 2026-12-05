@@ -11,9 +11,10 @@ import { FadeIn } from "@/components/ui/MotionPrimitives";
 
 const STATUS_FILTERS: Array<"All" | ProjectStatus> = [
   "All",
-  "Conceptual",
+  "Completed",
   "Academic",
   "Experimental",
+  "Conceptual",
 ];
 
 function getStatusBadgeStyle(status: ProjectStatus): string {
@@ -185,8 +186,9 @@ export function ProjectsSection() {
                 <span className="font-serif font-normal italic">Projects.</span>
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#666666]">
-                A transparent mix of conceptual product designs, academic
-                machine learning work, and ongoing SEO &amp; AI search research.
+                Selected work across machine learning, full-stack web, and
+                ongoing computer vision research — each entry labelled by its
+                real status and linked to source where it exists.
               </p>
             </div>
 
@@ -217,13 +219,32 @@ export function ProjectsSection() {
           </div>
         </FadeIn>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {visibleProjects.map((project, index) => (
-            <FadeIn key={project.id} delay={index * 0.05}>
-              <ProjectCard project={project} />
-            </FadeIn>
-          ))}
-        </div>
+        {visibleProjects.length === 0 ? (
+          <div className="mt-10 border border-dashed border-[#E5E5E5] bg-white px-6 py-14 text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#666666]">
+              No projects with this status yet
+            </p>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[#666666]">
+              Nothing here is being labelled to fill space. Switch back to{" "}
+              <button
+                type="button"
+                onClick={() => setSelectedStatus("All")}
+                className="font-medium text-[#111111] underline decoration-[#2563EB] underline-offset-4 hover:text-[#2563EB]"
+              >
+                All
+              </button>{" "}
+              to see the full set.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {visibleProjects.map((project, index) => (
+              <FadeIn key={project.id} delay={index * 0.05}>
+                <ProjectCard project={project} />
+              </FadeIn>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

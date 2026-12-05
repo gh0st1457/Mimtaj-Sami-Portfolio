@@ -25,103 +25,164 @@ export interface ProjectItem {
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
-    id: "ai-business-operator-kit",
+    id: "retinal-oct-classification",
     number: "01",
-    name: "AI Business Operator Kit",
-    category: "AI / Digital Product",
-    status: "Conceptual",
-    description:
-      "A digital product concept designed to help small businesses, agencies, freelancers, and entrepreneurs integrate AI into everyday business operations.",
-    problemOrObjective:
-      "Many small teams experiment with AI ad hoc without standardized prompts, tracking sheets, or repeatable operational workflows.",
-    approach:
-      "Structured a modular operating kit combining reusable prompt frameworks, task trackers in Google Sheets, Notion workspace templates, and practical automation blueprints.",
-    highlights: [
-      "AI prompt systems",
-      "Workflow templates",
-      "Google Sheets trackers",
-      "Notion systems",
-      "Automation blueprints",
-    ],
-    technologies: [
-      "Prompt Systems",
-      "Google Sheets",
-      "Notion",
-      "Workflow Design",
-      "Automation Blueprints",
-    ],
-  },
-  {
-    id: "ai-video-automation-platform",
-    number: "02",
-    name: "AI Video Automation Platform",
-    category: "SaaS / AI Development",
-    status: "Conceptual",
-    description:
-      "A software concept focused on AI-assisted video script generation, scene management, caption generation, and automated social media publishing.",
-    problemOrObjective:
-      "Short-form video production requires coordinating scripting, scene breakdown, caption formatting, and multi-channel scheduling across separate tools.",
-    approach:
-      "Designed an end-to-end SaaS architecture separating script generation, structured scene states, external API orchestration, and database-backed publishing queues.",
-    highlights: [
-      "AI-powered script generation",
-      "Structured scene management",
-      "API integrations",
-      "Social media automation",
-      "Database architecture",
-    ],
-    technologies: [
-      "SaaS Architecture",
-      "APIs & Integrations",
-      "Database Design",
-      "LLM Workflows",
-      "Publishing Automation",
-    ],
-  },
-  {
-    id: "ml-computer-vision",
-    number: "03",
-    name: "Machine Learning & Computer Vision",
-    category: "Academic / Machine Learning",
+    name: "Retinal OCT Disease Classification",
+    category: "Machine Learning / Medical Imaging",
     status: "Academic",
     description:
-      "Academic machine learning work exploring image classification using established deep learning architectures.",
+      "A comparative deep learning study that classifies retinal optical coherence tomography (OCT) scans into four diagnostic categories — CNV, DME, DRUSEN, and NORMAL — across several pre-trained convolutional backbones.",
     problemOrObjective:
-      "Evaluate how different convolutional neural network architectures behave on structured image classification tasks during undergraduate study.",
+      "Grading OCT scans by hand is slow and depends on specialist availability. The objective was to measure how far established pre-trained backbones could be pushed on a four-class medical imaging task without access to substantial compute.",
     approach:
-      "Implemented and compared transfer-learning pipelines in Python across multiple standard CNN backbones, analyzing model trade-offs in representation and complexity.",
+      "Built the pipeline in TensorFlow/Keras over the OCT2017 dataset with 224×224 resizing, ImageDataGenerator augmentation, and folder-based train/validation/test splits. Trained and compared VGG16, MobileNetV2, InceptionV3, and EfficientNetB3 under matched conditions, then reviewed each run with accuracy curves, classification reports, and confusion matrices.",
+    highlights: [
+      "Four-class OCT classification",
+      "VGG16 / MobileNetV2 / InceptionV3 / EfficientNetB3",
+      "Augmentation & folder-based splits",
+      "Classification reports and confusion matrices",
+      "Tuned for constrained GPU memory",
+    ],
     technologies: [
       "Python",
-      "VGG16",
-      "MobileNetV2",
-      "EfficientNetB3",
-      "InceptionV3",
+      "TensorFlow",
+      "Keras",
+      "Transfer Learning",
+      "NumPy",
+      "scikit-learn",
+      "Jupyter",
     ],
+    repoUrl: "https://github.com/gh0st1457/AI-Project",
   },
   {
-    id: "seo-ai-search-research",
-    number: "04",
-    name: "SEO & AI Search Research",
-    category: "SEO / Research",
-    status: "Experimental",
+    id: "mobilenetv2-finetuning-pipeline",
+    number: "02",
+    name: "MobileNetV2 Fine-Tuning Pipeline",
+    category: "Machine Learning / Training Pipeline",
+    status: "Academic",
     description:
-      "Exploring search intent, technical SEO concepts, AI-assisted research, search visibility, AIO, and Generative Engine Optimization.",
+      "A focused single-model training pipeline that takes MobileNetV2 through frozen-base training and into a fine-tuning pass on the same OCT dataset, with checkpointing so runs survive a disconnect.",
     problemOrObjective:
-      "Understand how traditional technical SEO fundamentals intersect with AI-generated search summaries and citation-driven discovery.",
+      "Multi-architecture comparisons show what is possible, but a deployable model needs one pipeline that trains reliably end to end. The objective was to build that pipeline around a lightweight backbone and make training robust to interruption.",
     approach:
-      "Conducting structured research notes on search intent taxonomy, semantic site architecture, crawl diagnostics, and content clarity patterns for AIO and GEO.",
+      "Structured training in two stages: a frozen MobileNetV2 base with a fresh classification head, followed by a fine-tuning pass at a reduced learning rate. Added EarlyStopping on validation loss with weight restoration, ModelCheckpoint for the best epoch, and a scripted export of the trained notebook so the run is reproducible outside Colab.",
     highlights: [
-      "Search intent mapping",
-      "Technical SEO diagnostics",
-      "AI-assisted topic research",
-      "AIO & GEO visibility patterns",
+      "Two-stage frozen → fine-tuned training",
+      "EarlyStopping with best-weight restore",
+      "Model checkpointing per epoch",
+      "Reproducible script export",
     ],
     technologies: [
-      "Technical SEO",
-      "Search Intent",
-      "AIO",
-      "GEO",
-      "Structured Data",
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "MobileNetV2",
+      "Google Colab",
+    ],
+    repoUrl: "https://github.com/gh0st1457/ML-Project",
+  },
+  {
+    id: "dynamic-portfolio-platform",
+    number: "03",
+    name: "Dynamic Portfolio Platform",
+    category: "Full-Stack Web / CMS",
+    status: "Completed",
+    description:
+      "A database-driven portfolio platform built on Laravel, where projects, academic records, achievements, skills, studies, and resume files are managed as structured records instead of hardcoded markup.",
+    problemOrObjective:
+      "A static portfolio forces a code change and redeploy for every new project or credential. The objective was to move all content into a relational schema so the site could grow without touching templates.",
+    approach:
+      "Modelled the content domain as six Eloquent-backed tables — projects, academic infos, achievements, skills, resumes, and studies — with migrations for each. Wired resource-style controllers for the home page, project index, slug-based project detail, and academic pages, then rendered everything through Blade layouts and partials. Resume delivery runs through a dedicated download route rather than a public file path.",
+    highlights: [
+      "Six-table relational content schema",
+      "Slug-based project detail routes",
+      "Blade layouts and partials",
+      "Dedicated resume download endpoint",
+      "Migrations and Eloquent models",
+    ],
+    technologies: [
+      "PHP",
+      "Laravel",
+      "Blade",
+      "Eloquent ORM",
+      "MySQL",
+      "Migrations",
+    ],
+    repoUrl: "https://github.com/gh0st1457/full-stack-dynamic-portfolio",
+  },
+  {
+    id: "atm-banking-system",
+    number: "04",
+    name: "ATM Banking System",
+    category: "Object-Oriented Programming",
+    status: "Academic",
+    description:
+      "A console-based banking simulation built to apply core object-oriented design — encapsulation, class composition, and clear responsibility boundaries — on top of a persistent data store.",
+    problemOrObjective:
+      "Coursework required demonstrating OOP fundamentals in a system with real state. The challenge was keeping account, transaction, and terminal logic separate while still persisting state between runs.",
+    approach:
+      "Implemented Account, Transaction, and ATM classes with narrow responsibilities: Account owns balance and ledger behaviour, Transaction acts as an immutable record of a single movement, and ATM orchestrates deposits, withdrawals, and session flow. State loads from and saves to .xlsx workbooks through openpyxl, with insufficient-funds and unknown-account cases handled explicitly rather than left to crash.",
+    highlights: [
+      "Account / Transaction / ATM class model",
+      "Deposit and withdrawal validation",
+      "Timestamped transaction ledger",
+      "Excel persistence via openpyxl",
+    ],
+    technologies: ["Python", "OOP", "openpyxl", "datetime"],
+    repoUrl: "https://github.com/gh0st1457/OOP2-Project",
+  },
+  {
+    id: "editorial-portfolio-nextjs",
+    number: "05",
+    name: "Editorial Portfolio (Next.js)",
+    category: "Frontend / Design Systems",
+    status: "Completed",
+    description:
+      "This site — an editorial-style personal portfolio built on the Next.js App Router with a token-driven design system, scroll-spy navigation, and a server-validated contact endpoint.",
+    problemOrObjective:
+      "Wanted a portfolio that read like a designed publication rather than a template, while still shipping genuine SEO, accessibility, and a working contact pipeline instead of a decorative form.",
+    approach:
+      "Built a restrained design-token system on Tailwind CSS 4, composed section-level components with Framer Motion reveals that degrade cleanly under prefers-reduced-motion, and implemented a contact route with shared client/server validation, honeypot and timing-based spam checks, and per-IP rate limiting. SEO is handled with generated Open Graph imagery, a monogram favicon, sitemap, robots directives, and JSON-LD Person schema.",
+    highlights: [
+      "App Router architecture",
+      "Token-based design system",
+      "IntersectionObserver scroll-spy navigation",
+      "Accessible motion primitives",
+      "Rate-limited contact API route",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Nodemailer",
+    ],
+    repoUrl: "https://github.com/gh0st1457/Mimtaj-Sami-Portfolio",
+  },
+  {
+    id: "film-semantic-segmentation",
+    number: "06",
+    name: "Multi-Domain Semantic Segmentation with FiLM",
+    category: "Computer Vision / Research",
+    status: "Experimental",
+    description:
+      "Ongoing research into conditioning a single segmentation backbone across multiple domains using Feature-wise Linear Modulation, so one network can adapt per domain instead of requiring a separate model for each.",
+    problemOrObjective:
+      "Training a dedicated segmentation model per domain multiplies compute and maintenance cost. FiLM offers a lighter alternative — a shared backbone with per-domain feature modulation — but the trade-off between shared capacity and domain specialisation still needs measuring.",
+    approach:
+      "Working through the architecture and experimental design: a shared encoder-decoder backbone with FiLM layers injecting per-domain scale and shift parameters, paired with an evaluation plan that compares joint multi-domain training against per-domain baselines. Implementation and results are not published yet.",
+    highlights: [
+      "Shared backbone with per-domain conditioning",
+      "FiLM scale and shift modulation",
+      "Joint training vs. per-domain baselines",
+    ],
+    technologies: [
+      "Python",
+      "PyTorch",
+      "Computer Vision",
+      "FiLM",
+      "Semantic Segmentation",
     ],
   },
 ];

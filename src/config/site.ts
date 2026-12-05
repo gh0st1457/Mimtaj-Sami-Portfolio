@@ -10,6 +10,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "expertise", label: "Expertise", href: "#expertise" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "education", label: "Education", href: "#education" },
+  { id: "exploring", label: "Exploring", href: "#exploring" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
@@ -17,16 +18,27 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://mimtajhossainsami.example.com";
 
+/**
+ * Placeholder sentinels. Any link still equal to its sentinel is treated as
+ * unconfigured and is not rendered as a clickable destination, so the site
+ * never ships a dead link to a real visitor.
+ */
+const PLACEHOLDER_EMAIL = "your.email@example.com";
+const PLACEHOLDER_LINKEDIN = "https://www.linkedin.com/in/your-linkedin-handle";
+const PLACEHOLDER_GITHUB = "https://github.com/your-github-username";
+
 const contactEmail =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "your.email@example.com";
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "sami22205101457@diu.edu.bd";
 
 const linkedinUrl =
-  process.env.NEXT_PUBLIC_LINKEDIN_URL ||
-  "https://www.linkedin.com/in/your-linkedin-handle";
+  process.env.NEXT_PUBLIC_LINKEDIN_URL || PLACEHOLDER_LINKEDIN;
 
 const githubUrl =
-  process.env.NEXT_PUBLIC_GITHUB_URL ||
-  "https://github.com/your-github-username";
+  process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/gh0st1457";
+
+const emailIsPlaceholder = contactEmail === PLACEHOLDER_EMAIL;
+const linkedinIsPlaceholder = linkedinUrl === PLACEHOLDER_LINKEDIN;
+const githubIsPlaceholder = githubUrl === PLACEHOLDER_GITHUB;
 
 export const SITE_CONFIG = {
   name: "Mimtaj Hossain Sami",
@@ -47,12 +59,13 @@ export const SITE_CONFIG = {
   profileImagePath: "/profile.jpg",
   links: {
     email: contactEmail,
-    linkedin: linkedinUrl,
-    github: githubUrl,
+    /** Undefined when unconfigured — callers must skip rendering the link. */
+    linkedin: linkedinIsPlaceholder ? undefined : linkedinUrl,
+    github: githubIsPlaceholder ? undefined : githubUrl,
   },
   placeholders: {
-    emailIsPlaceholder: !process.env.NEXT_PUBLIC_CONTACT_EMAIL,
-    linkedinIsPlaceholder: !process.env.NEXT_PUBLIC_LINKEDIN_URL,
-    githubIsPlaceholder: !process.env.NEXT_PUBLIC_GITHUB_URL,
+    emailIsPlaceholder,
+    linkedinIsPlaceholder,
+    githubIsPlaceholder,
   },
 } as const;

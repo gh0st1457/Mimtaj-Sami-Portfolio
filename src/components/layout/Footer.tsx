@@ -20,25 +20,29 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-[#666666]">
-            <a
-              href={SITE_CONFIG.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#111111]"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
+            {SITE_CONFIG.links.linkedin && (
+              <a
+                href={SITE_CONFIG.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#111111]"
+              >
+                <LinkedInIcon className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
+            )}
 
-            <a
-              href={SITE_CONFIG.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#111111]"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
+            {SITE_CONFIG.links.github && (
+              <a
+                href={SITE_CONFIG.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#111111]"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+            )}
 
             <a
               href={`mailto:${SITE_CONFIG.links.email}`}

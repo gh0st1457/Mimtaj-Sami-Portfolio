@@ -77,25 +77,29 @@ export function HeroSection() {
 
             <HeroReveal delay={0.26}>
               <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[#E5E5E5] pt-6 text-sm text-[#666666]">
-                <a
-                  href={SITE_CONFIG.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-[#2563EB]"
-                >
-                  <LinkedInIcon className="h-4 w-4" />
-                  <span>LinkedIn</span>
-                </a>
+                {SITE_CONFIG.links.linkedin && (
+                  <a
+                    href={SITE_CONFIG.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#2563EB]"
+                  >
+                    <LinkedInIcon className="h-4 w-4" />
+                    <span>LinkedIn</span>
+                  </a>
+                )}
 
-                <a
-                  href={SITE_CONFIG.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 transition-colors hover:text-[#2563EB]"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  <span>GitHub</span>
-                </a>
+                {SITE_CONFIG.links.github && (
+                  <a
+                    href={SITE_CONFIG.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#2563EB]"
+                  >
+                    <GitHubIcon className="h-4 w-4" />
+                    <span>GitHub</span>
+                  </a>
+                )}
 
                 <span className="hidden h-3 w-px bg-[#E5E5E5] sm:inline-block" />
 

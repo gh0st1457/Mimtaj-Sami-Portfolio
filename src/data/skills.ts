@@ -16,137 +16,137 @@ export interface SkillCategory {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     number: "01",
-    title: "Artificial Intelligence",
+    title: "Machine Learning & Vision",
     summary:
-      "Designing structured prompts, evaluating outputs, and organizing practical AI-assisted workflows.",
+      "Training, comparing, and evaluating deep learning models for image classification and segmentation tasks.",
     icon: "cpu",
     items: [
       {
-        name: "Prompt Engineering",
+        name: "Python for ML",
         description:
-          "Structuring clear instructions, constraints, and examples for reliable LLM outputs.",
+          "Building training pipelines with NumPy, pandas, and scikit-learn for splitting, metrics, and reporting.",
       },
       {
-        name: "AI-Assisted Research",
+        name: "TensorFlow & Keras",
         description:
-          "Synthesizing technical topics, market context, and documentation efficiently.",
+          "Assembling augmentation, training, fine-tuning, and checkpointing flows end to end.",
       },
       {
-        name: "AI Output Evaluation",
+        name: "Transfer Learning",
         description:
-          "Reviewing model responses for factual accuracy, tone, edge cases, and utility.",
+          "Working with pre-trained backbones — VGG16, MobileNetV2, InceptionV3, EfficientNetB3 — and frozen-then-tuned training.",
       },
       {
-        name: "AI Workflow Concepts",
+        name: "Model Evaluation",
         description:
-          "Mapping repeatable multi-step tasks where AI augments human review.",
+          "Reading accuracy and loss curves, classification reports, and confusion matrices to judge real model behaviour.",
       },
       {
-        name: "AI Tools & Applications",
+        name: "Constrained Training",
         description:
-          "Applying modern language and productivity models to practical operational problems.",
+          "Adapting pipelines to limited GPU memory and resumable sessions on free-tier cloud notebooks.",
       },
     ],
   },
   {
     number: "02",
-    title: "SEO & Search",
+    title: "Full-Stack Web",
     summary:
-      "Analyzing search intent, technical health, and emerging AI-driven discovery channels.",
-    icon: "search",
+      "Shipping complete applications across both the PHP/Laravel and TypeScript/React ecosystems.",
+    icon: "code",
     items: [
       {
-        name: "Keyword Research Concepts",
+        name: "Laravel & PHP",
         description:
-          "Grouping topics and queries around user needs and topical relevance.",
+          "Modelling content domains with Eloquent, writing migrations, and wiring resource-style controllers.",
       },
       {
-        name: "Search Intent Analysis",
+        name: "Next.js & React",
         description:
-          "Matching content formats to informational, comparative, and transactional intent.",
+          "Building App Router applications with server components, metadata routes, and API handlers.",
       },
       {
-        name: "On-Page SEO Concepts",
+        name: "TypeScript",
         description:
-          "Structuring headings, metadata, semantic HTML, and internal linking cleanly.",
+          "Typing shared client/server contracts so validation logic stays consistent on both sides.",
       },
       {
-        name: "Technical SEO Issue Identification",
+        name: "Blade & Tailwind CSS",
         description:
-          "Spotting crawlability, indexing, canonical, and Core Web Vitals bottlenecks.",
+          "Composing server-rendered layouts and token-driven design systems that hold up responsively.",
       },
       {
-        name: "AIO & GEO Concepts",
+        name: "Relational Databases",
         description:
-          "Exploring how AI Optimization and Generative Engine Optimization shape visibility.",
+          "Designing normalised schemas, writing queries, and keeping data models clean and queryable.",
       },
     ],
   },
   {
     number: "03",
-    title: "Marketing Systems",
+    title: "SEO & AI Search",
     summary:
-      "Connecting operations, tracking spreadsheets, and automation logic into coherent workflows.",
-    icon: "workflow",
+      "Understanding how content earns visibility in both classic search results and AI-generated answers.",
+    icon: "search",
     items: [
       {
-        name: "Workflow Analysis",
+        name: "Technical SEO",
         description:
-          "Breaking down manual routines to identify bottlenecks and repetitive handoffs.",
+          "Auditing crawlability, indexing, canonical signals, sitemaps, and Core Web Vitals.",
       },
       {
-        name: "Process Optimization",
+        name: "Search Intent Analysis",
         description:
-          "Standardizing steps, templates, and documentation for consistent execution.",
+          "Mapping queries to informational, comparative, and transactional content formats.",
       },
       {
-        name: "Marketing Automation Concepts",
+        name: "Structured Data",
         description:
-          "Designing trigger-action flows across content, lead capture, and reporting.",
+          "Implementing JSON-LD schema, semantic HTML, and metadata that crawlers and answer engines can parse.",
       },
       {
-        name: "Google Sheets",
+        name: "AIO & GEO",
         description:
-          "Building structured trackers, formulas, and lightweight operational dashboards.",
+          "Studying how AI Optimization and Generative Engine Optimization change citation-driven discovery.",
       },
       {
-        name: "Business Systems",
+        name: "On-Page Fundamentals",
         description:
-          "Aligning digital tools around clear data flow and day-to-day usability.",
+          "Structuring headings, internal links, and content hierarchy around topical relevance.",
       },
     ],
   },
   {
     number: "04",
-    title: "Technical Foundation",
+    title: "Automation & Systems",
     summary:
-      "Applying core computer science principles across scripting, APIs, databases, and the web.",
-    icon: "code",
+      "Turning repetitive manual routines into documented, repeatable, and measurable workflows.",
+    icon: "workflow",
     items: [
       {
-        name: "Python",
+        name: "Prompt Systems",
         description:
-          "Writing scripts for data handling, machine learning experiments, and automation.",
+          "Writing structured instructions, constraints, and examples that produce reliable model output.",
       },
       {
-        name: "APIs & Integrations",
+        name: "Workflow Design",
         description:
-          "Connecting services via REST endpoints, JSON payloads, and webhooks.",
+          "Breaking processes into explicit steps, identifying bottlenecks, and removing handoff friction.",
       },
       {
-        name: "Web Technologies",
+        name: "Spreadsheet Automation",
         description:
-          "Building responsive, accessible interfaces with modern HTML, CSS, and TypeScript.",
+          "Building trackers and dashboards in Google Sheets, plus programmatic Excel handling via openpyxl.",
       },
       {
-        name: "Database Fundamentals",
+        name: "API Integration",
         description:
-          "Designing relational schemas, queries, and clean data models.",
+          "Connecting services through REST endpoints, JSON payloads, webhooks, and authentication flows.",
       },
       {
         name: "Technical Troubleshooting",
         description:
-          "Isolating root causes systematically across code, configuration, and tooling.",
+          "Isolating root causes systematically across code, configuration, and environment boundaries.",
       },
     ],
   },

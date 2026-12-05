@@ -8,8 +8,9 @@ export const EDUCATION_DATA = {
     "Analytical training in breaking down complex technical problems into structured, testable components.",
   ],
   academicProjects: [
-    "Deep learning image classification studies evaluating VGG16, MobileNetV2, EfficientNetB3, and InceptionV3 in Python.",
-    "Web and database coursework focused on clean system design, structured schemas, and practical user workflows.",
+    "Deep learning study classifying retinal OCT scans across four diagnostic classes, comparing VGG16, MobileNetV2, InceptionV3, and EfficientNetB3 in TensorFlow/Keras.",
+    "Object-oriented ATM banking simulation in Python, applying encapsulation and class composition with persistent Excel-backed state.",
+    "Full-stack web coursework building a Laravel application with a normalised relational schema, migrations, and Blade-rendered views.",
   ],
 } as const;
 
@@ -47,7 +48,7 @@ export const EXPLORING_TOPICS: ExplorationTopic[] = [
   },
   {
     number: "06",
-    title: "Business Process Optimization",
-    note: "Turning fragmented manual tasks into clear, measurable, maintainable systems.",
+    title: "Multi-Domain Segmentation",
+    note: "Conditioning a shared vision backbone with FiLM layers so one model adapts across domains.",
   },
 ];

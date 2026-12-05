@@ -90,7 +90,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop navigation */}
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-6 md:flex lg:gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (

@@ -10,6 +10,10 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { SITE_CONFIG } from "@/config/site";
 
 export default function HomePage() {
+  const sameAs = [SITE_CONFIG.links.github, SITE_CONFIG.links.linkedin].filter(
+    (url): url is string => Boolean(url)
+  );
+
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -17,6 +21,8 @@ export default function HomePage() {
     description: SITE_CONFIG.positioning,
     jobTitle: SITE_CONFIG.headline,
     url: SITE_CONFIG.siteUrl,
+    email: `mailto:${SITE_CONFIG.links.email}`,
+    ...(sameAs.length > 0 ? { sameAs } : {}),
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "Daffodil International University",
@@ -27,12 +33,18 @@ export default function HomePage() {
     },
     knowsAbout: [
       "Artificial Intelligence",
+      "Machine Learning",
+      "Computer Vision",
+      "Transfer Learning",
+      "TensorFlow",
+      "Python",
+      "Laravel",
+      "Next.js",
+      "TypeScript",
       "Prompt Engineering",
       "Technical SEO",
       "Generative Engine Optimization",
       "Marketing Automation",
-      "Python",
-      "APIs",
     ],
   };
 

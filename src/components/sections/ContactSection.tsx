@@ -45,31 +45,37 @@ export function ContactSection() {
                   </span>
                 </a>
 
-                <a
-                  href={SITE_CONFIG.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-[#E5E5E5] bg-white px-4 py-3.5 text-sm transition-colors hover:border-[#111111]"
-                >
-                  <span className="flex items-center gap-3">
-                    <LinkedInIcon className="h-4 w-4 text-[#2563EB]" />
-                    <span className="font-medium text-[#111111]">LinkedIn</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#666666]" />
-                </a>
+                {SITE_CONFIG.links.linkedin && (
+                  <a
+                    href={SITE_CONFIG.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between border border-[#E5E5E5] bg-white px-4 py-3.5 text-sm transition-colors hover:border-[#111111]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <LinkedInIcon className="h-4 w-4 text-[#2563EB]" />
+                      <span className="font-medium text-[#111111]">
+                        LinkedIn
+                      </span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[#666666]" />
+                  </a>
+                )}
 
-                <a
-                  href={SITE_CONFIG.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-[#E5E5E5] bg-white px-4 py-3.5 text-sm transition-colors hover:border-[#111111]"
-                >
-                  <span className="flex items-center gap-3">
-                    <GitHubIcon className="h-4 w-4 text-[#2563EB]" />
-                    <span className="font-medium text-[#111111]">GitHub</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#666666]" />
-                </a>
+                {SITE_CONFIG.links.github && (
+                  <a
+                    href={SITE_CONFIG.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between border border-[#E5E5E5] bg-white px-4 py-3.5 text-sm transition-colors hover:border-[#111111]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <GitHubIcon className="h-4 w-4 text-[#2563EB]" />
+                      <span className="font-medium text-[#111111]">GitHub</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[#666666]" />
+                  </a>
+                )}
 
                 <a
                   href={SITE_CONFIG.resumePath}

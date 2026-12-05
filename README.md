@@ -11,7 +11,7 @@ Designed for recruiters, technology companies, digital marketing teams, SEO agen
 - **Editorial Design System**: Clean light/dark contrast palette (`#FFFFFF`, `#F7F7F7`, `#111111`, `#666666`, `#E5E5E5`, `#2563EB`), pairing `Geist` / `Geist Mono` with `Newsreader` serif editorial accents.
 - **Sticky Section Navigation**: Smooth anchor scrolling with active-section detection (`IntersectionObserver`) and accessible mobile menu.
 - **Editable Structured Data**: Separate configuration and content files for profile links, skills, projects, and education.
-- **Honest Case-Study Showcase**: Projects are clearly labeled (`Conceptual`, `Academic`, `Experimental`) with Problem/Objective, Approach, Highlights, and Technologies, plus status filtering.
+- **Honest Case-Study Showcase**: Projects are clearly labeled (`Completed`, `Academic`, `Experimental`, `Conceptual`) with Problem/Objective, Approach, Highlights, and Technologies, plus status filtering and a real empty state. Every published project links to its actual source repository.
 - **Working Resume Download**: Serves `public/resume/Mimtaj-Hossain-Sami-Resume.pdf` directly via download CTA buttons.
 - **Contact Form with Server-Side Email Delivery**: Client and server validation, honeypot + timing-based spam protection, per-IP rate limiting, and explicit setup feedback if SMTP/Resend credentials are not configured.
 - **SEO & Accessibility Ready**: Custom metadata, Open Graph & Twitter cards, dynamic `opengraph-image`, `icon` monogram favicon, `sitemap.xml`, `robots.txt`, JSON-LD `Person` schema, semantic landmarks, and `prefers-reduced-motion` support.
@@ -89,8 +89,8 @@ Available variables:
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical production URL (used for SEO metadata, `sitemap.xml`, and `robots.txt`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public email address shown in the Contact section & Footer |
-| `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL |
-| `NEXT_PUBLIC_GITHUB_URL` | Full GitHub profile URL |
+| `NEXT_PUBLIC_LINKEDIN_URL` | Full LinkedIn profile URL. If left unset, the LinkedIn link is hidden rather than rendered as a dead placeholder. |
+| `NEXT_PUBLIC_GITHUB_URL` | Full GitHub profile URL. If left unset, the GitHub link is hidden. |
 | `CONTACT_TO_EMAIL` | Destination email address for contact form submissions |
 | `CONTACT_FROM_EMAIL` | Verified sender address (optional for SMTP; recommended for Resend) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Option A: SMTP credentials (e.g., Gmail App Password, Zoho, Postmark) |
