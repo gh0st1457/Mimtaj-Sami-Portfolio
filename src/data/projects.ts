@@ -31,59 +31,34 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     category: "Machine Learning / Medical Imaging",
     status: "Academic",
     description:
-      "A comparative deep learning study that classifies retinal optical coherence tomography (OCT) scans into four diagnostic categories — CNV, DME, DRUSEN, and NORMAL — across several pre-trained convolutional backbones.",
+      "A deep learning study that sorts retinal optical coherence tomography (OCT) scans into four diagnostic classes — CNV, DME, DRUSEN, and NORMAL — comparing a lightweight MobileNetV2 against EfficientNetB0 on the OCT2017 dataset.",
     problemOrObjective:
-      "Grading OCT scans by hand is slow and depends on specialist availability. The objective was to measure how far established pre-trained backbones could be pushed on a four-class medical imaging task without access to substantial compute.",
+      "OCT scans are graded by hand and specialist time is scarce, while the four classes are heavily skewed toward NORMAL. The objective was a reproducible pipeline that learns from that imbalance instead of collapsing onto the majority class, using only free Colab hardware.",
     approach:
-      "Built the pipeline in TensorFlow/Keras over the OCT2017 dataset with 224×224 resizing, ImageDataGenerator augmentation, and folder-based train/validation/test splits. Trained and compared VGG16, MobileNetV2, InceptionV3, and EfficientNetB3 under matched conditions, then reviewed each run with accuracy curves, classification reports, and confusion matrices.",
+      "Built the pipeline in TensorFlow/Keras on Google Colab: 224×224 resizing, augmentation (flip, rotation, shift, zoom, shear), and folder-based train/validation/test generators. Computed balanced class weights with scikit-learn and passed them into fit() so minority classes still drive the loss. Each run trains in two stages — a frozen ImageNet backbone behind a GlobalAveragePooling/Dropout head, then fine-tuning of the last 20 layers at 1e-5 — with EarlyStopping restoring the best weights and ModelCheckpoint saving every epoch, before evaluation on the held-out split.",
     highlights: [
       "Four-class OCT classification",
-      "VGG16 / MobileNetV2 / InceptionV3 / EfficientNetB3",
-      "Augmentation & folder-based splits",
-      "Classification reports and confusion matrices",
-      "Tuned for constrained GPU memory",
+      "MobileNetV2 and EfficientNetB0 backbones",
+      "Balanced class weights for skewed classes",
+      "Frozen base → 20-layer fine-tune at 1e-5",
+      "EarlyStopping with per-epoch checkpointing",
     ],
     technologies: [
       "Python",
       "TensorFlow",
       "Keras",
-      "Transfer Learning",
-      "NumPy",
-      "scikit-learn",
-      "Jupyter",
-    ],
-    repoUrl: "https://github.com/gh0st1457/AI-Project",
-  },
-  {
-    id: "mobilenetv2-finetuning-pipeline",
-    number: "02",
-    name: "MobileNetV2 Fine-Tuning Pipeline",
-    category: "Machine Learning / Training Pipeline",
-    status: "Academic",
-    description:
-      "A focused single-model training pipeline that takes MobileNetV2 through frozen-base training and into a fine-tuning pass on the same OCT dataset, with checkpointing so runs survive a disconnect.",
-    problemOrObjective:
-      "Multi-architecture comparisons show what is possible, but a deployable model needs one pipeline that trains reliably end to end. The objective was to build that pipeline around a lightweight backbone and make training robust to interruption.",
-    approach:
-      "Structured training in two stages: a frozen MobileNetV2 base with a fresh classification head, followed by a fine-tuning pass at a reduced learning rate. Added EarlyStopping on validation loss with weight restoration, ModelCheckpoint for the best epoch, and a scripted export of the trained notebook so the run is reproducible outside Colab.",
-    highlights: [
-      "Two-stage frozen → fine-tuned training",
-      "EarlyStopping with best-weight restore",
-      "Model checkpointing per epoch",
-      "Reproducible script export",
-    ],
-    technologies: [
-      "Python",
-      "TensorFlow",
-      "Keras",
+      "EfficientNetB0",
       "MobileNetV2",
+      "scikit-learn",
+      "NumPy",
       "Google Colab",
     ],
-    repoUrl: "https://github.com/gh0st1457/ML-Project",
+    repoUrl:
+      "https://github.com/gh0st1457/Optical-Coherence-Tomography-OCT--Classification",
   },
   {
     id: "dynamic-portfolio-platform",
-    number: "03",
+    number: "02",
     name: "Dynamic Portfolio Platform",
     category: "Full-Stack Web / CMS",
     status: "Completed",
@@ -112,7 +87,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "atm-banking-system",
-    number: "04",
+    number: "03",
     name: "ATM Banking System",
     category: "Object-Oriented Programming",
     status: "Academic",
@@ -133,7 +108,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "editorial-portfolio-nextjs",
-    number: "05",
+    number: "04",
     name: "Editorial Portfolio (Next.js)",
     category: "Frontend / Design Systems",
     status: "Completed",
@@ -163,7 +138,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "film-semantic-segmentation",
-    number: "06",
+    number: "05",
     name: "Multi-Domain Semantic Segmentation with FiLM",
     category: "Computer Vision / Research",
     status: "Experimental",

@@ -8,7 +8,7 @@ export const EDUCATION_DATA = {
     "Analytical training in breaking down complex technical problems into structured, testable components.",
   ],
   academicProjects: [
-    "Deep learning study classifying retinal OCT scans across four diagnostic classes, comparing VGG16, MobileNetV2, InceptionV3, and EfficientNetB3 in TensorFlow/Keras.",
+    "Deep learning study classifying retinal OCT scans across four diagnostic classes, comparing MobileNetV2 and EfficientNetB0 in TensorFlow/Keras with balanced class weights and two-stage fine-tuning.",
     "Object-oriented ATM banking simulation in Python, applying encapsulation and class composition with persistent Excel-backed state.",
     "Full-stack web coursework building a Laravel application with a normalised relational schema, migrations, and Blade-rendered views.",
   ],
